@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oriental Youth Eco Care Policy – Digital Proposal Form</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f1f5f9; color: #0f172a; }
+    .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .header { text-align: center; border-bottom: 2px solid #0b4a8b; padding-bottom: 12px; margin-bottom: 20px; }
+    .header h1 { margin: 0 0 4px; font-size: 1.25rem; color: #0b4a8b; }
+    .header p { margin: 2px 0; font-size: 0.85rem; color: #475569; }
+    h2 { font-size: 1rem; background: #eff6ff; color: #0b4a8b; padding: 8px 12px; border-left: 4px solid #0b4a8b; margin: 22px 0 12px; border-radius: 4px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; margin-bottom: 10px; }
+    label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; background: #fff; }
+    .member-card { border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
+    .member-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; font-size: 0.88rem; color: #0b4a8b; }
+    .q-row { display: grid; grid-template-columns: 1fr 110px 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
+    @media (max-width: 640px) { .q-row { grid-template-columns: 1fr; } }
+    .btn { display: inline-block; padding: 10px 16px; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .btn-add { background: #e2e8f0; color: #0f172a; margin-bottom: 12px; }
+    .btn-remove { background: #fee2e2; color: #b91c1c; padding: 4px 10px; font-size: 0.78rem; }
+    .btn-primary { background: #0b4a8b; color: #fff; width: 100%; padding: 14px; font-size: 1.05rem; margin-top: 16px; }
+    .btn-back { background: #f1f5f9; color: #334155; text-decoration: none; font-size: 0.85rem; padding: 6px 12px; border-radius: 6px; display: inline-block; margin-bottom: 12px; }
+    .legal { font-size: 0.78rem; line-height: 1.45; color: #334155; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; }
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .sig-box { border-top: 1px solid #0f172a; padding-top: 6px; font-size: 0.82rem; font-weight: 600; margin-top: 32px; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      input, select, textarea { border: none; border-bottom: 1px solid #475569; border-radius: 0; padding: 2px 4px; background: transparent; appearance: none; -webkit-appearance: none; }
+      h2 { break-after: avoid; margin: 14px 0 8px; }
+      .member-card, .q-row, .sig-grid, .legal { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="btn-back no-print">&larr; Back to All Forms</a>
+    <div class="header">
+      <h1>THE ORIENTAL INSURANCE COMPANY LIMITED</h1>
+      <p><strong>ORIENTAL YOUTH ECO CARE POLICY – PROPOSAL FORM</strong></p>
+      <p>Ref: OICL/HEALTH/OYEC/PROP/23-24/01</p>
+    </div>
+
+    <form id="proposalForm">
+      <h2>1. Proposer Details</h2>
+      <div class="grid">
+        <div class="field"><label>Name of the Proposer (Mr./Mrs./Miss)</label><input type="text" required /></div>
+        <div class="field"><label>Mobile No.</label><input type="tel" required /></div>
+        <div class="field"><label>Phone No. (Optional)</label><input type="tel" /></div>
+        <div class="field"><label>E-mail ID</label><input type="email" /></div>
+        <div class="field"><label>ABHA No. (or want to create?)</label><input type="text" placeholder="ABHA No. / Yes / No" /></div>
+        <div class="field"><label>PAN Number</label><input type="text" style="text-transform:uppercase;" /></div>
+        <div class="field"><label>Want Physical Copy of Policy?</label><select><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div class="field"><label>Family Physician Name, Address &amp; Phone</label><input type="text" /></div>
+      </div>
+      <div class="field"><label>Full Address</label><textarea rows="2" required></textarea></div>
+
+      <h2>2. Person(s) Proposed to be Insured</h2>
+      <div id="membersContainer"></div>
+      <button type="button" class="btn btn-add no-print" onclick="addMember()">+ Add Another Insured Person</button>
+
+      <h2>3. Plan Opted, TPA &amp; Policy Period</h2>
+      <div class="grid">
+        <div class="field"><label>Plan Opted</label><select><option value="BASIC">BASIC</option><option value="PREMIUM">PREMIUM</option></select></div>
+        <div class="field"><label>Sum Insured (Rs. in Lakhs)</label><input type="text" placeholder="e.g., 5 Lakhs" /></div>
+        <div class="field"><label>Opt out of TPA Service?</label><select><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div class="field"><label>Proposed Policy From Date</label><input type="date" /></div>
+        <div class="field"><label>Proposed Policy To Date</label><input type="date" /></div>
+      </div>
+
+      <h2>4. Hospitalization History &amp; Bank Account</h2>
+      <div class="field"><label>Hospitalization / illness / injury at present or in past 4 years</label><textarea rows="2" placeholder="Write 'Nil' if none"></textarea></div>
+      <div class="field">
+        <label>Has any insurer refused cover / cancelled policy / denied renewal?</label>
+        <select onchange="document.getElementById('refusedDetails').style.display = this.value === 'Yes' ? 'flex' : 'none'">
+          <option value="No">No</option><option value="Yes">Yes</option>
+        </select>
+      </div>
+      <div class="field" id="refusedDetails" style="display:none;"><label>If Yes, details &amp; reasons</label><textarea rows="2"></textarea></div>
+      <div class="grid">
+        <div class="field"><label>Account Holder Name</label><input type="text" /></div>
+        <div class="field"><label>Bank Name</label><input type="text" /></div>
+        <div class="field"><label>Account Number</label><input type="text" /></div>
+        <div class="field"><label>IFSC Code</label><input type="text" style="text-transform:uppercase;" /></div>
+      </div>
+
+      <h2>5. Nominee Details</h2>
+      <div class="grid">
+        <div class="field"><label>Nominee Name</label><input type="text" /></div>
+        <div class="field"><label>Relationship with Insured</label><input type="text" /></div>
+        <div class="field"><label>Nominee Mobile No.</label><input type="tel" /></div>
+        <div class="field"><label>Nominee Email</label><input type="email" /></div>
+      </div>
+      <div class="field"><label>Nominee Present &amp; Permanent Address</label><input type="text" /></div>
+      <div class="grid">
+        <div class="field"><label>Nominee A/c Holder Name</label><input type="text" /></div>
+        <div class="field"><label>Nominee Bank Name</label><input type="text" /></div>
+        <div class="field"><label>Nominee Account No.</label><input type="text" /></div>
+        <div class="field"><label>Nominee IFSC Code</label><input type="text" style="text-transform:uppercase;" /></div>
+      </div>
+
+      <h2>6. Self Declaration Form – Personal Medical History</h2>
+      <div id="medicalQuestions"></div>
+      <div class="grid" style="margin-top:12px;">
+        <div class="field"><label>Sudden weight change in past 6 months?</label><select><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div class="field"><label>Visited doctor/hospital in recent past?</label><select><option value="No">No</option><option value="Yes">Yes</option></select></div>
+      </div>
+      <div class="field"><label>Hospitalization / Pre-existing disease in past 1 year &amp; surgical details</label><textarea rows="2" placeholder="Write 'Nil' if none"></textarea></div>
+
+      <h2>7. Declarations &amp; Signatures</h2>
+      <div class="legal">
+        I declare that all statements and answers are true and complete to the best of my knowledge and consent to permanent exclusion of specific ICD codes for declared pre-existing diseases under Clause 4.39.
+        <br><br><strong>Prohibition of Rebates (Sec. 41, Insurance Act 1938):</strong> Offering or accepting any rebate of commission or premium is punishable with fine up to Rs. 10,00,000.
+      </div>
+      <div class="grid">
+        <div class="field"><label>Place</label><input type="text" /></div>
+        <div class="field"><label>Date</label><input type="date" /></div>
+      </div>
+      <div class="sig-grid">
+        <div class="sig-box">Signature of Proposer / Insured</div>
+        <div class="sig-box">Signature of Witness (Nomination / Vernacular)</div>
+      </div>
+      <h2>8. Agent Declaration (Optional)</h2>
+      <div class="grid">
+        <div class="field"><label>Agent Name</label><input type="text" /></div>
+        <div class="field"><label>Agent Code</label><input type="text" /></div>
+      </div>
+      <div class="sig-grid" style="margin-top:12px;">
+        <div class="sig-box">Signature of Agent</div>
+        <div class="sig-box">Date &amp; Place</div>
+      </div>
+
+      <button type="button" class="btn btn-primary no-print" onclick="window.print()">Print / Save Filled Form as PDF to Sign</button>
+    </form>
+  </div>
+
+  <script>
+    let memberCount = 0;
+    function addMember() {
+      memberCount++;
+      const div = document.createElement('div');
+      div.className = 'member-card';
+      div.innerHTML = `
+        <div class="member-header">
+          <span>Insured Person #${memberCount}</span>
+          ${memberCount > 1 ? `<button type="button" class="btn btn-remove no-print" onclick="this.closest('.member-card').remove()">Remove</button>` : ''}
+        </div>
+        <div class="grid">
+          <div class="field"><label>Full Name</label><input type="text" /></div>
+          <div class="field"><label>Relationship with Proposer</label><input type="text" /></div>
+          <div class="field"><label>Gender</label><select><option>Male</option><option>Female</option><option>TG</option></select></div>
+          <div class="field"><label>Dependent on Proposer?</label><select><option>Yes</option><option>No</option></select></div>
+          <div class="field"><label>Date of Birth</label><input type="date" /></div>
+          <div class="field"><label>Age (Completed Years)</label><input type="number" min="0" max="120" /></div>
+          <div class="field"><label>Occupation</label><input type="text" /></div>
+        </div>`;
+      document.getElementById('membersContainer').appendChild(div);
+    }
+
+    const questions = [
+      "A. Are you in good health and free from physical/mental diseases or infirmity?",
+      "1. Any Neurological / mental or related diseases?",
+      "2. Slipped disc, spinal disorder, paralysis, fainting episode, blackout, fit?",
+      "3. High blood pressure, palpitation, heart diseases, circulatory disorders?",
+      "4. Diseases of uterus, ovaries, breast or any gynaecological disorder?",
+      "5. Fistula, Piles, Hernia, Varicose veins etc.?",
+      "6. Disease of bones, joints, Arthritis, rheumatic diseases?",
+      "7. Any respiratory diseases?",
+      "8. Any allergic diseases?",
+      "9. Any dimness of vision or cataract etc.?",
+      "10. Disease of ears or difficulty with hearing?",
+      "11. Disorder of stomach, ulcer, bowel, gall bladder, kidney?",
+      "12. Cancer, malignant growth, boil, cyst or wound?",
+      "13. Diabetes or any urinary diseases?",
+      "14. Genital disorder?",
+      "15. Cerebral/vascular strokes or sudden loss of consciousness?",
+      "16. Tuberculosis (TB)?",
+      "17. AIDS/HIV or related disorder?",
+      "18. Congenital diseases (since birth)?",
+      "19. Any dental problems?",
+      "20. Any other complaint requiring specialist consultation/surgery/hospitalization?",
+      "21. Any other complaint/tendency needing consultation/treatment in future?"
+    ];
+    const qContainer = document.getElementById('medicalQuestions');
+    questions.forEach((q, idx) => {
+      const def = idx === 0 ? 'Yes' : 'No';
+      const row = document.createElement('div');
+      row.className = 'q-row';
+      row.innerHTML = `<div><strong>${q}</strong></div><select><option value="No" ${def==='No'?'selected':''}>No</option><option value="Yes" ${def==='Yes'?'selected':''}>Yes</option></select><input type="text" placeholder="Details (if any)" />`;
+      qContainer.appendChild(row);
+    });
+    addMember();
+  </script>
+</body>
+</html>
