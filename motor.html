@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Insurance Proposal Form – The Oriental Insurance Co. Ltd.</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+    body { margin: 0; padding: 14px; background: #f1f5f9; color: #0f172a; }
+    .container { max-width: 880px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .header { text-align: center; border-bottom: 2px solid #0b4a8b; padding-bottom: 10px; margin-bottom: 16px; }
+    .header h1 { margin: 0 0 4px; font-size: 1.25rem; color: #0b4a8b; }
+    .header p { margin: 2px 0; font-size: 0.85rem; color: #475569; }
+    h2 { font-size: 0.96rem; background: #eff6ff; color: #0b4a8b; padding: 7px 10px; border-left: 4px solid #0b4a8b; margin: 18px 0 10px; border-radius: 4px; }
+    h3 { font-size: 0.86rem; color: #0f172a; margin: 12px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; margin-bottom: 8px; }
+    label { font-size: 0.78rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 8px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; background: #fff; }
+    input[readonly] { background: #f1f5f9; font-weight: 700; color: #0b4a8b; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #0b4a8b; }
+    .q-row { display: grid; grid-template-columns: 1fr 100px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.82rem; }
+    @media (max-width: 640px) { .q-row { grid-template-columns: 1fr; } }
+    .sub-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin: 6px 0 10px; }
+    .check-group { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; margin-top: 4px; }
+    .check-group label { font-weight: 500; display: flex; align-items: center; gap: 4px; margin: 0; }
+    .check-group input[type="checkbox"] { width: auto; }
+    .driver-card { border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #f8fafc; margin-bottom: 10px; }
+    .btn { display: inline-block; padding: 10px 16px; border: none; border-radius: 6px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: #0b4a8b; color: #fff; width: 100%; padding: 14px; font-size: 1.02rem; margin-top: 16px; }
+    .btn-add { background: #e2e8f0; color: #0f172a; margin-bottom: 10px; font-size: 0.82rem; padding: 6px 12px; }
+    .btn-back { background: #f1f5f9; color: #334155; text-decoration: none; font-size: 0.82rem; padding: 6px 12px; border-radius: 6px; display: inline-block; margin-bottom: 10px; }
+    .legal { font-size: 0.74rem; line-height: 1.4; color: #334155; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; }
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .sig-box { border-top: 1px solid #0f172a; padding-top: 6px; font-size: 0.8rem; font-weight: 600; margin-top: 32px; }
+    .hidden { display: none !important; }
+    .office-box { background: #fefce8; border: 1px dashed #ca8a04; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      input, select, textarea { border: none; border-bottom: 1px solid #475569; border-radius: 0; padding: 1px 3px; background: transparent; appearance: none; -webkit-appearance: none; font-size: 10.5px; }
+      input[readonly] { background: transparent; color: #000; }
+      .office-box, .sub-box, .driver-card { background: #fff; border: 1px solid #94a3b8; }
+      h2 { break-after: avoid; margin: 10px 0 6px; }
+      .q-row, .sig-grid, .legal, .driver-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="btn-back no-print">&larr; Back to All Forms</a>
+    <div class="header">
+      <h1>THE ORIENTAL INSURANCE CO. LTD.</h1>
+      <p><strong>PROPOSAL FORM – MOTOR INSURANCE</strong></p>
+      <p>(Private Cars / Motorized 2 Wheelers / Motorized 3 Wheelers Passenger Carrying for Pvt. Purpose)</p>
+    </div>
+
+    <form id="motorForm">
+      <!-- TYPE OF COVER -->
+      <h2>Type of Cover &amp; Period of Insurance</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Select Vehicle Category</label>
+          <select id="vehCat">
+            <option value="Private Car">Private Car</option>
+            <option value="Motorized 2 Wheeler">Motorized 2 Wheeler</option>
+            <option value="Motorized 3 Wheeler (Pvt. Purpose)">Motorized 3 Wheeler (Pvt. Purpose)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Type of Cover</label>
+          <select id="coverType" onchange="toggleOtherCover()">
+            <option value="Package Policy">Package Policy</option>
+            <option value="Liability Only Annual Cover">Liability Only Annual Cover</option>
+            <option value="Long Term Liability Only - 3/5 years">Long Term Liability Only - 3/5 years</option>
+            <option value="Bundled Policy - (1+3)/(1+5) years">Bundled Policy - (1+3)/(1+5) years</option>
+            <option value="Standalone OD Policy">Standalone OD Policy</option>
+            <option value="Others">Others, Pls. specify</option>
+          </select>
+        </div>
+      </div>
+      <div class="field hidden" id="otherCoverBox">
+        <label>Specify Other Cover Type</label>
+        <input type="text" />
+      </div>
+      <div class="grid">
+        <div class="field"><label>OD Period: From</label><input type="date" /></div>
+        <div class="field"><label>OD Period: To</label><input type="date" /></div>
+        <div class="field"><label>TP Period: From</label><input type="date" /></div>
+        <div class="field"><label>TP Period: To</label><input type="date" /></div>
+      </div>
+
+      <!-- FOR OFFICE USE -->
+      <div class="office-box">
+        <strong style="font-size:0.82rem; color:#854d0e;">FOR OFFICE USE (Optional / Fill after submission)</strong>
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="field"><label>Issuing Office / BC / BO / DO</label><input type="text" /></div>
+          <div class="field"><label>Channel (Direct/Agent/DO/Broker/MISP)</label><input type="text" /></div>
+          <div class="field"><label>Special Client Code</label><input type="text" /></div>
+          <div class="field"><label>Pre-Inspection By / Date / Time</label><input type="text" /></div>
+          <div class="field"><label>Payable Amount (Rs.)</label><input type="text" /></div>
+          <div class="field"><label>Payment Mode</label><select><option></option><option>Cash</option><option>Cheque</option><option>DD</option><option>BG</option><option>CD</option><option>CCard</option></select></div>
+          <div class="field"><label>Cover Note No.</label><input type="text" /></div>
+          <div class="field"><label>Proposal Status</label><select><option></option><option>Accepted</option><option>Not Accepted</option></select></div>
+          <div class="field"><label>Authorised Person / U/W</label><input type="text" /></div>
+        </div>
+      </div>
+
+      <!-- 1. PERSONAL INFORMATION -->
+      <h2>1. Personal Information</h2>
+      <div class="grid-3">
+        <div class="field"><label>First Name</label><input type="text" required /></div>
+        <div class="field"><label>Middle Name</label><input type="text" /></div>
+        <div class="field"><label>Last Name</label><input type="text" /></div>
+      </div>
+      <div class="field"><label>Address</label><textarea rows="2" required></textarea></div>
+      <div class="grid-3">
+        <div class="field"><label>Pin Code</label><input type="text" maxlength="6" /></div>
+        <div class="field"><label>State</label><input type="text" /></div>
+        <div class="field"><label>Mobile No.</label><input type="tel" required /></div>
+        <div class="field"><label>Email</label><input type="email" /></div>
+        <div class="field"><label>Tel No.</label><input type="tel" /></div>
+        <div class="field"><label>PAN No.</label><input type="text" style="text-transform:uppercase;" /></div>
+        <div class="field"><label>Date of Birth (DOB)</label><input type="date" /></div>
+        <div class="field"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field"><label>Marital Status</label><select><option>Unmarried</option><option>Married</option></select></div>
+        <div class="field"><label>Qualification</label><input type="text" /></div>
+        <div class="field"><label>Occupation</label><input type="text" /></div>
+        <div class="field"><label>Annual Income (Rs.)</label><input type="text" /></div>
+      </div>
+      <h3>Nominee Details (for PA Cover to Owner-Driver)</h3>
+      <div class="grid">
+        <div class="field"><label>Nominee Name</label><input type="text" /></div>
+        <div class="field"><label>Relationship to Owner-Driver</label><input type="text" /></div>
+      </div>
+
+      <!-- 2. VEHICLE INFORMATION -->
+      <h2>2. Vehicle Information</h2>
+      <div class="grid-3">
+        <div class="field"><label>Manufacturer</label><input type="text" placeholder="e.g., Maruti Suzuki" /></div>
+        <div class="field"><label>Make</label><input type="text" /></div>
+        <div class="field"><label>Model</label><input type="text" /></div>
+        <div class="field"><label>Cubic Capacity / kW</label><input type="text" /></div>
+        <div class="field"><label>Seating Capacity (Incl. Driver)</label><input type="number" min="1" max="15" /></div>
+        <div class="field"><label>Invoice Price (Rs.)</label><input type="number" /></div>
+        <div class="field"><label>Year of Mfg.</label><input type="number" min="1980" max="2027" /></div>
+        <div class="field"><label>Colour</label><input type="text" /></div>
+        <div class="field"><label>Reg. No.</label><input type="text" style="text-transform:uppercase;" /></div>
+        <div class="field"><label>Date of Reg.</label><input type="date" /></div>
+        <div class="field"><label>RTO Location</label><input type="text" /></div>
+        <div class="field"><label>Engine No.</label><input type="text" style="text-transform:uppercase;" /></div>
+        <div class="field"><label>Chassis No.</label><input type="text" style="text-transform:uppercase;" /></div>
+      </div>
+
+      <h3>IDV &amp; Value Calculation (As per GR 8 of IMT, 2002)</h3>
+      <div class="sub-box">
+        <div class="grid-3">
+          <div class="field"><label>(1) Insured Declared Value of Vehicle (Rs.)</label><input type="number" id="v1" oninput="calcIDV()" value="0" /></div>
+          <div class="field"><label>(2) Non-Electrical Accessories (Rs.)</label><input type="number" id="v2" oninput="calcIDV()" value="0" /></div>
+          <div class="field"><label>(3 = 1+2) Value of Vehicle / IDV (Rs.)</label><input type="number" id="v3" readonly value="0" /></div>
+          <div class="field"><label>(4) Electrical / Electronic Accessories (Rs.)</label><input type="number" id="v4" oninput="calcIDV()" value="0" /></div>
+          <div class="field"><label>(5) Side Car (2W) / Trailer (Pvt. Car) (Rs.)</label><input type="number" id="v5" oninput="calcIDV()" value="0" /></div>
+          <div class="field"><label>(6) Value of CNG / LPG Kit (Rs.)</label><input type="number" id="v6" oninput="calcIDV()" value="0" /></div>
+        </div>
+        <div class="field" style="margin-top:6px;">
+          <label>(7 = 3+4+5+6) Total Value including all extra fittings (Rs.)</label>
+          <input type="number" id="v7" readonly value="0" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Fuel Type</label>
+          <select id="fuelType" onchange="toggleFuel()">
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>LPG</option>
+            <option>CNG</option>
+            <option>Bi-fuel (Petrol/Diesel &amp; LPG/CNG)</option>
+            <option>Battery (EV)</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="field hidden" id="biFuelBox">
+          <label>If Bi-fuel, fitted separately by other than manufacturer? (RC must be endorsed)</label>
+          <select><option>No</option><option>Yes</option></select>
+        </div>
+        <div class="field">
+          <label>Hire Purchase / Lease / Hypothecation?</label>
+          <select id="hpType" onchange="document.getElementById('hpDetails').classList.toggle('hidden', this.value==='None')">
+            <option value="None">None</option>
+            <option value="Hire and Purchase">Hire and Purchase</option>
+            <option value="Lease agreement">Lease agreement</option>
+            <option value="Hypothecation">Hypothecation</option>
+          </select>
+        </div>
+      </div>
+      <div class="field hidden" id="hpDetails">
+        <label>Name &amp; Address of Concerned Parties (Financer)</label>
+        <input type="text" />
+      </div>
+
+      <!-- 3. ADDITIONAL DISCOUNTS -->
+      <h2>3. Additional Discounts</h2>
+      <div class="q-row"><div>1. Is the vehicle designed for use of blind/physically challenged persons &amp; RC endorsed?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>2. Is the use of the vehicle limited to Own Premises?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>3. Is the vehicle fitted with anti-theft device? (Attach AAI certificate)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>4. Is the vehicle certified as Vintage Car?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>5. Intend to opt for higher deductible over compulsory deductible?</div><select onchange="toggleEl('deductAmt', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="field hidden sub-box" id="deductAmt">
+        <label>Select Voluntary Higher Deductible Amount (Rs.)</label>
+        <select><option>Rs. 500</option><option>Rs. 750</option><option>Rs. 1000</option><option>Rs. 1500</option><option>Rs. 3000</option></select>
+      </div>
+      <div class="q-row"><div>6. Are you a member of Automobile Association of India (5% OD discount, max Rs. 200)?</div><select onchange="toggleEl('aaiBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="grid-3 hidden sub-box" id="aaiBox">
+        <div class="field"><label>Name of Association</label><input type="text" /></div>
+        <div class="field"><label>Membership No.</label><input type="text" /></div>
+        <div class="field"><label>Date of Expiry</label><input type="date" /></div>
+      </div>
+      <div class="q-row"><div>7. Do you wish to opt for statutory TPPD coverage of Rs. 6,000 only? (Discount: Rs. 100 Pvt. Car / Rs. 50 2W &amp; 3W)</div><select><option>No</option><option>Yes</option></select></div>
+
+      <!-- 4. ADDITIONAL BENEFITS -->
+      <h2>4. Additional Benefits</h2>
+      <div class="q-row"><div>1. Is the private vehicle used for commercial purposes?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>2. Does the vehicle have fibre glass tank?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>3. Whether vehicle belongs to foreign embassy/consulate?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>4. Is the vehicle used for driving tuitions?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>5. Intend to opt for higher towing charges (limit: Rs. 300 2W / Rs. 1500 Pvt. Car)?</div><select onchange="toggleEl('towingBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="field hidden sub-box" id="towingBox"><label>Specify Higher Towing Amount (Rs.)</label><input type="number" /></div>
+      <div class="sub-box">
+        <label style="font-size:0.82rem;">6. Legal Liability: No. of employees whom you intend to cover</label>
+        <div class="grid" style="margin-top:6px;">
+          <div class="field"><label>Driver (No. of persons)</label><input type="number" min="0" value="0" /></div>
+          <div class="field"><label>Other Employees (No. of persons)</label><input type="number" min="0" value="0" /></div>
+        </div>
+      </div>
+      <div class="q-row"><div>7. Require additional Geographical Area beyond India?</div><select onchange="toggleEl('geoBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="sub-box hidden" id="geoBox">
+        <label>Mark Required Country Name(s):</label>
+        <div class="check-group">
+          <label><input type="checkbox" /> Bangladesh</label>
+          <label><input type="checkbox" /> Bhutan</label>
+          <label><input type="checkbox" /> Maldives</label>
+          <label><input type="checkbox" /> Nepal</label>
+          <label><input type="checkbox" /> Pakistan</label>
+          <label><input type="checkbox" /> Sri Lanka</label>
+        </div>
+      </div>
+      <div class="q-row"><div>8. Cover risk of theft of accessories permanently fitted to two-wheeler?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>9. Optional PA Cover for Unnamed Persons?</div><select onchange="toggleEl('unnamedPaBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="grid hidden sub-box" id="unnamedPaBox">
+        <div class="field"><label>No. of Persons (Passengers)</label><input type="number" min="0" /></div>
+        <div class="field"><label>CSI Opted per Person (Rs.)</label><input type="text" /></div>
+        <div class="field"><label>No. of Paid Drivers</label><input type="number" min="0" /></div>
+        <div class="field"><label>CSI Opted per Paid Driver (Rs.)</label><input type="text" /></div>
+      </div>
+      <div class="sub-box">
+        <label style="font-size:0.82rem;">10. Optional PA Cover for Named Persons (Optional)</label>
+        <div class="grid" style="margin-top:6px;">
+          <div class="field"><label>Name 1 (Shri/Smt)</label><input type="text" /></div>
+          <div class="field"><label>CSI Opted (Rs.)</label><input type="text" /></div>
+          <div class="field"><label>Name 2 (Shri/Smt)</label><input type="text" /></div>
+          <div class="field"><label>CSI Opted (Rs.)</label><input type="text" /></div>
+        </div>
+      </div>
+      <div class="q-row"><div>11. Opt for Compulsory Personal Accident (CPA) for Owner-Driver up to SI Rs. 15 Lakhs?</div><select><option>Yes</option><option>No</option></select></div>
+      <div class="grid">
+        <div class="field"><label>CPA Years Opted</label><input type="number" min="1" max="5" value="1" /></div>
+        <div class="field"><label>CPA SI Opted (Rs.)</label><input type="text" value="15,00,000" /></div>
+      </div>
+
+      <!-- OPTIONAL COVERS -->
+      <h2>Optional Covers (Package, Bundled &amp; Standalone OD only)</h2>
+      <div class="q-row"><div>1. Nil Depreciation optional cover? (T&amp;C Apply)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>2. Return to Invoice optional cover?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>3. Loss of Personal Effects cover? (only for Pvt. Car)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>4. Engine Protect cover? (only for Pvt. Car)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>5. Key Replacement cover?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>6. Consumable cover? (only for Pvt. Car)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>7. EMI Protector cover? (only for Pvt. Car)</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>8. Tyre and Rim Protect cover?</div><select><option>No</option><option>Yes</option></select></div>
+      <div class="q-row"><div>9. No Claim Bonus (NCB) Protect cover? (only for Pvt. Car)</div><select onchange="toggleEl('ncbPlanBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="field hidden sub-box" id="ncbPlanBox">
+        <label>Select NCB Protect Plan</label>
+        <select><option>Silver Plan</option><option>Gold Plan</option></select>
+      </div>
+
+      <!-- DRIVER DETAILS -->
+      <h2>Driver Details</h2>
+      <div id="driversContainer"></div>
+      <button type="button" class="btn btn-add no-print" onclick="addDriver()">+ Add Another Driver</button>
+
+      <!-- PREVIOUS HISTORY -->
+      <h2>Previous History of the Vehicle</h2>
+      <div class="grid-3">
+        <div class="field"><label>1. Date of Purchase</label><input type="date" /></div>
+        <div class="field"><label>2. New or Second Hand?</label><select><option>New</option><option>Second Hand</option></select></div>
+        <div class="field"><label>3. Use of Vehicle</label><input type="text" placeholder="Private / Social / Domestic" /></div>
+      </div>
+      <div class="q-row"><div>4. Is the vehicle in good roadworthy condition and free from damage?</div><select onchange="toggleEl('dmgBox', this.value==='No')"><option>Yes</option><option>No</option></select></div>
+      <div class="field hidden sub-box" id="dmgBox"><label>If No, please give details</label><input type="text" /></div>
+      <div class="grid">
+        <div class="field"><label>5. Previous Insurer Name &amp; Location</label><input type="text" /></div>
+        <div class="field"><label>6. Previous Policy No.</label><input type="text" /></div>
+        <div class="field"><label>7. Type of Covers</label><input type="text" /></div>
+        <div class="field"><label>8. Expiry Date</label><input type="date" /></div>
+        <div class="field"><label>9. Claims lodged in preceding year (Number)</label><input type="number" min="0" value="0" /></div>
+        <div class="field"><label>Claim Amount (Rs.)</label><input type="text" placeholder="0" /></div>
+      </div>
+      <div class="q-row"><div>10. Has any insurer ever declined / cancelled / refused to renew / imposed special conditions?</div><select onchange="toggleEl('declineBox', this.value==='Yes')"><option>No</option><option>Yes</option></select></div>
+      <div class="field hidden sub-box" id="declineBox"><label>If Yes, mention reasons &amp; details</label><input type="text" /></div>
+      <div class="grid">
+        <div class="field"><label>11. Entitled to No Claim Bonus (NCB)?</label><select><option>No</option><option>Yes</option></select></div>
+        <div class="field"><label>NCB % (attach proof)</label><select><option>0%</option><option>20%</option><option>25%</option><option>35%</option><option>45%</option><option>50%</option></select></div>
+      </div>
+      <div class="field"><label>Any Other Relevant Information</label><textarea rows="2"></textarea></div>
+
+      <!-- DECLARATION -->
+      <h2>Declaration &amp; Signatures</h2>
+      <div class="legal">
+        I hereby declare that the statements made by me in this proposal form are true to the best of my knowledge and belief and I hereby agree that this declaration shall form the basis of the contract between me and Oriental Insurance Co. Ltd. I confirm that the identification details of my Vehicle are correct and nothing has been hidden/undisclosed. I declare that the rate of NCB stated above is correct and that no claim has arisen in the expiring policy (copy enclosed). If this declaration is found to be incorrect, all benefits under the policy will stand forfeited. I agree that pending confirmation from my previous insurer, claim payments will be released only after confirmation is received. I explicitly agree to receive a one page motor policy and give my consent hereto.
+        <br><br><strong>Section 41 of Insurance Act, 1938 – Prohibition of Rebates:</strong> No person shall allow or offer to allow, either directly or indirectly as an inducement to any person to take out or renew or continue an insurance in respect of any kind of risk relating to lives or property in India, any rebate of the whole or part of the commission payable or any rebate of the premium shown on the policy. Any person making default in complying with this section shall be punishable with fine which may extend to Ten Lakh Rupees.
+      </div>
+      <div class="grid">
+        <div class="field"><label>Place</label><input type="text" /></div>
+        <div class="field"><label>Date</label><input type="date" /></div>
+      </div>
+      <div class="sig-grid">
+        <div class="sig-box">Signature of Proposer</div>
+        <div class="sig-box">Name of Proposer</div>
+      </div>
+
+      <button type="button" class="btn btn-primary no-print" onclick="window.print()">Print / Save Filled Form as PDF to Sign</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleEl(id, show) {
+      document.getElementById(id).classList.toggle('hidden', !show);
+    }
+    function toggleOtherCover() {
+      toggleEl('otherCoverBox', document.getElementById('coverType').value === 'Others');
+    }
+    function toggleFuel() {
+      const f = document.getElementById('fuelType').value;
+      toggleEl('biFuelBox', f.includes('Bi-fuel'));
+    }
+    function calcIDV() {
+      const v1 = parseFloat(document.getElementById('v1').value) || 0;
+      const v2 = parseFloat(document.getElementById('v2').value) || 0;
+      const v3 = v1 + v2;
+      const v4 = parseFloat(document.getElementById('v4').value) || 0;
+      const v5 = parseFloat(document.getElementById('v5').value) || 0;
+      const v6 = parseFloat(document.getElementById('v6').value) || 0;
+      document.getElementById('v3').value = v3;
+      document.getElementById('v7').value = v3 + v4 + v5 + v6;
+    }
+    let driverCount = 0;
+    function addDriver() {
+      driverCount++;
+      const d = document.createElement('div');
+      d.className = 'driver-card';
+      d.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <strong style="font-size:0.82rem; color:#0b4a8b;">Driver #${driverCount}</strong>
+          ${driverCount > 1 ? `<button type="button" class="no-print" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:4px;padding:2px 8px;font-size:0.75rem;cursor:pointer;" onclick="this.closest('.driver-card').remove()">Remove</button>` : ''}
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Name of Driver</label><input type="text" /></div>
+          <div class="field"><label>Age</label><input type="number" min="16" max="100" /></div>
+          <div class="field"><label>Relationship with Proposer</label><input type="text" /></div>
+          <div class="field"><label>Occupation</label><select><option>Business / Professional</option><option>Pvt. Company</option><option>Govt. Employee</option><option>Retired</option><option>Student</option></select></div>
+          <div class="field"><label>Defective Vision?</label><select><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label>Defective Hearing?</label><select><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label>Physical Infirmity?</label><select><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label>Details of past accidents (if any)</label><input type="text" placeholder="Nil" /></div>
+        </div>`;
+      document.getElementById('driversContainer').appendChild(d);
+    }
+    addDriver();
+  </script>
+</body>
+</html>
